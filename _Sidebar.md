@@ -1,4 +1,4 @@
 # Documentation
 
-* The Formula Factory
-* Formulas
+* [[The Formula Factory|The-Formula-Factory]]
+* [[Formulas|Formulas]]
