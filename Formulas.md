@@ -44,7 +44,7 @@ The graph is also the internal representation of the formula. If you are interes
 
 On the other hand, one can also think of a formula as a tree like in the abstract syntax tree (AST) of the parsed formula. For `f1` the corresponding AST is:
 
-<img src="https://github.com/logic-ng/LogicNG/wiki/figures/formulaAST.png" width="260" alt="Formula as AST">
+<img src="https://github.com/logic-ng/LogicNG/wiki/figures/formulaAST.png" width="300" alt="Formula as AST">
 
 `f1.numberOfNodes()` returns the number of nodes of a formula tree. For `f1` the result is 12, consisting of the following nodes:
 - `A & B & (A | B) <=> C & (A | B)`
