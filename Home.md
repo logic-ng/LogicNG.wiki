@@ -4,5 +4,5 @@ Currently we are working on an extensive documentation of LogicNG and its featur
 
 ### 2022-03-03
 
-* The Formula Factory
-* Formulas 
+* [[The Formula Factory|The-Formula-Factory]]
+* [[Formulas|Formuals]] 
