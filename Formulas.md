@@ -30,7 +30,7 @@ Any formula can be visualised (and thought of) as a directed acyclic graph (DAG)
 Formula f1 = f.parse("A & B & (A | B) <=> C & (A | B)");
 ```
 
-<img src="https://github.com/logic-ng/LogicNG/wiki/figures/formulaDAG.png" alt="Formula as DAG">
+<img src="https://github.com/logic-ng/LogicNG/wiki/figures/formulaDAG.png" width="200" alt="Formula as DAG">
 
 The graph is also the internal representation of the formula. If you are interested in the size of the formula in memory, use `f1.numberOfInternalNodes()`. In this example this is 7, as the internal nodes are:
 
@@ -44,7 +44,7 @@ The graph is also the internal representation of the formula. If you are interes
 
 On the other hand, one can also think of a formula as a tree like in the abstract syntax tree (AST) of the parsed formula. For `f1` the corresponding AST is:
 
-<img src="https://github.com/logic-ng/LogicNG/wiki/figures/formulaAST.png" alt="Formula as AST">
+<img src="https://github.com/logic-ng/LogicNG/wiki/figures/formulaAST.png" width="260" alt="Formula as AST">
 
 `f1.numberOfNodes()` returns the number of nodes of a formula tree. For `f1` the result is 12, consisting of the following nodes:
 - `A & B & (A | B) <=> C & (A | B)`
