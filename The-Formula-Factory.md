@@ -78,7 +78,7 @@ Beside the mentioned factory methods there are many convenience methods to creat
 - `cnf(Formula... clauses)` creating a conjunctive normal form (CNF) for the given clauses
 - `clause(Literal... literals)` creating a clause for the given literals
 
-For information about properties of formulas check out the next chapter [Formulas](02%20Formulas.md).
+For information about properties of formulas check out the next chapter [[Formulas|Formulas]].
 
 When creating a formula factory, the factory does not contain any formulas except from the constants `true` and `false`, which are always generated when creating a formula factory.
 
@@ -87,7 +87,7 @@ Another option for using a formula within a formula factory without creating it,
 
 ## Configuring the Formula Factory
 
-The user can configure some settings of the formula factory.  Those are given over via the `FormulaFactoryConfiguration` (see [FormulaFactoryConfiguration]()), with which the formula factory can be generated. If the formula factory is generated with no parameter, then the default formula factory configuration is chosen. The parameters that can be configured are:
+The user can configure some settings of the formula factory.  Those are given over via the `FormulaFactoryConfiguration` (see [FormulaFactoryConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/formulas/FormulaFactoryConfig.java)), with which the formula factory can be generated. If the formula factory is generated with no parameter, then the default formula factory configuration is chosen. The parameters that can be configured are:
 
 - **The formula merge strategy**:
   The formula merge strategy is concerned with combining formulas of different formula factories. A formula from a different factory can only be used in the current factory after importing it.  In order to avoid bugs by using formulas from different factories without importing it, the default behaviour of the formula factory is to panic and throw an exception.  This however can be changed to the import strategy - then a formula from a different factory is automatically imported.  The respective configuration flags are `PANIC`, and `IMPORT`.
@@ -135,19 +135,19 @@ A formula factory can also hold configurations for different algorithms in Logic
 
 E.g. currently the following configurations can be put on the formula factory:
 
-- `CNF configuration` (see [CNFConfig]()), defining the encoding procedure used to generate a CNF of a formula, e.g. when `f1.cnf()` is called.
-- `Cardinality constraint configuration` (see [CCConfig]()), defining the encoding procedure used when a cardinality constraints is encoded, e.g. when `f1.cc()` is called.
-- `Pseudo-Boolean configuration` (see [PBConfig]()),  defining the encoding procedure used when a Pseudo-Boolean constraint is encoded, e.g. when `f1.pb()` is called.
-- `Formula randomizer` (see [FormulaRandomizerConfig]()), a configuration for random formula generation, which can be a useful tool for testing.
-- `MUS` (see [MUSConfig]()), the configuration object for the MUS (minimal unsatisfiable set) generation.
+- `CNF configuration` (see [CNFConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/transformations/cnf/CNFConfig.java)), defining the encoding procedure used to generate a CNF of a formula, e.g. when `f1.cnf()` is called.
+- `Cardinality constraint configuration` (see [CCConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCConfig.java)), defining the encoding procedure used when a cardinality constraints is encoded, e.g. when `f1.cc()` is called.
+- `Pseudo-Boolean configuration` (see [PBConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/pseudobooleans/PBConfig.java)),  defining the encoding procedure used when a Pseudo-Boolean constraint is encoded, e.g. when `f1.pb()` is called.
+- `Formula randomizer` (see [FormulaRandomizerConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/util/FormulaRandomizerConfig.java)), a configuration for random formula generation, which can be a useful tool for testing.
+- `MUS` (see [MUSConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/explanations/mus/MUSConfig.java)), the configuration object for the MUS (minimal unsatisfiable set) generation.
 
 Further, one can specify parameters for the different solvers:
 
-- `MiniSAT solver` (see [MiniSatConfig]())
-- `MaxSAT solver` (see [MaxSATConfig]())
-- `Glucose SAT solver` (see [GlucoseConfig]())
+- `MiniSAT solver` (see [MiniSatConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/solvers/sat/MiniSatConfig.java))
+- `MaxSAT solver` (see [MaxSATConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/solvers/maxsat/algorithms/MaxSATConfig.java))
+- `Glucose SAT solver` (see [GlucoseConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/solvers/sat/GlucoseConfig.java))
 
-More information about these can be found in the [chapter on solvers](10%20Solvers.md).
+More information about these can be found in the [[chapter on solvers|Solvers]].
 
 Using `f.putConfiguration(config)`, for some configuration `config`, one can put a new configuration into the configuration database. Existing configurations for this type will be overwritten. `f.configurationFor(configType)` (for some configuration type `configType`) returns the configuration of a specific configuration type.
 
