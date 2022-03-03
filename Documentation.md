@@ -1,2 +1,0 @@
-* The Formula Factory
-* Formulas
