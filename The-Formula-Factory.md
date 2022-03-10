@@ -201,7 +201,7 @@ Therefore, there is an `ExtendedFormulaFactory` which extends the normal formula
 The following code example shows the usage of this feature
 
 ```java
-final ExtendedFormulaFactory f = new ExtendedFormulaFactory();
+ExtendedFormulaFactory f = new ExtendedFormulaFactory();
 
 // read and work with a large base formula
 

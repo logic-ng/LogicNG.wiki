@@ -146,12 +146,12 @@ class MyImportantFunction implements FormulaFunction<Integer> {
     private static final CacheEntry CACHE_ENTRY = new MyImportantFunctionCacheEntry();
 
     @Override
-    public Integer apply(final Formula formula, final boolean cache) {
-        final Object cached = formula.functionCacheEntry(CACHE_ENTRY);
+    public Integer apply(Formula formula, boolean cache) {
+        Object cached = formula.functionCacheEntry(CACHE_ENTRY);
         if (cached != null) {
             return (Integer) cached;
         }
-        final Integer countA = formula.apply(new VariableProfileFunction()).getOrDefault(formula.factory().variable("a"), 0);
+        Integer countA = formula.apply(new VariableProfileFunction()).getOrDefault(formula.factory().variable("a"), 0);
         if (cache) {
             formula.setFunctionCacheEntry(CACHE_ENTRY, countA);
         }
@@ -165,9 +165,9 @@ So first, we construct a new singleton for the cache entry for our new formula f
 The function can then be used with or without caching:
 
 ```java
-final Formula formula = f.parse("a & (b | c) => ~a & d | a <=> f");
-final Integer applyWithCache = formula.apply(new MyImportantFunction());
-final Integer applyWithoutCache = formula.apply(new MyImportantFunction(), false);
+Formula formula = f.parse("a & (b | c) => ~a & d | a <=> f");
+Integer applyWithCache = formula.apply(new MyImportantFunction());
+Integer applyWithoutCache = formula.apply(new MyImportantFunction(), false);
 ```
 
 By default, the `apply` function sets the `cache` parameter to `true`, so if you do not want to cache the result, you have to manually set the parameter to `false`.  In both cases, the result will be 3.
