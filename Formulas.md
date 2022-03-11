@@ -124,7 +124,7 @@ There are three generalized types of operations which can be executed on formula
 
 The result of those operations can be stored in the *cache* of a formula. If the result of an operation is cached, then, whenever the same operation is called again on this formula, the operation is not re-computed, but rather the preceding result is reused.  This of course only is possible because formulas are immutable.
 
-There are many functions, predicates, and transformation already implemented in LogicNG, but the user can also implement her own by implementing the respective interfaces.  The user can also define her own cache types and therefore decide if the results of her own operation should be cached or not.  Whether the result of an operation should be cached or not is always a trade-off between computation time and heap space.  Usually, it is beneficial to cache results, if their computation time is significant and there is a large likelihood that they are computed more than once during a use case.
+There are many functions, predicates, and transformation already implemented in LogicNG, but the user can also implement her own by implementing the respective interfaces.  The user can also define her own cache types and therefore decide if the results of her own operation should be cached or not.
 
 Here is an example of a custom formula function which computes how often variable "a" occurs in a formula which result is cached.  First we have to introduce a new cache object for our function:
 
@@ -172,4 +172,12 @@ Integer applyWithoutCache = formula.apply(new MyImportantFunction(), false);
 
 By default, the `apply` function sets the `cache` parameter to `true`, so if you do not want to cache the result, you have to manually set the parameter to `false`.  In both cases, the result will be 3.
 
-Note that functions, predicates, and transformations should be stateless, especially if you want to cache result. For example, if you would add a field `String variableName` to `MyImportantFunction` which is initialized by a constructor parameter and which defines the variable name to be counted, caching would lead to incorrect results if you use different instances of `MyImportantFunction` with different variable names.
+
+### Some Remarks on Caching
+
+Whether the result of an operation should be cached or not is always a trade-off between computation time and heap space.  Usually, it is beneficial to cache results, if their computation time is significant and there is a large likelihood that they are computed more than once during a use case.  This can also be the case, when a single computation on a large formula would benefit from cached results on sub-formulas of this large formula.
+
+While many LogicNG functions/predicates/transformations will by their nature cache the results not only for the computed formula, but also for all sub-formulas, this is not an absolute requirement and must not hold for all operations.  It is possible, that an operation caches the result only for the formula it was computed on, but not for sub-formulas of this formula.
+
+Note that functions, predicates, and transformations should be stateless, especially if you want to cache the result. For example, if you would add a field `String variableName` to `MyImportantFunction` which is initialized by a constructor parameter and which defines the variable name to be counted, caching would lead to incorrect results if you use different instances of `MyImportantFunction` with different variable names.  Also if an operation is path-dependent, meaning the result of operations depends on the path the operations take through the formula, the results must not be cached for sub formulas.
+
