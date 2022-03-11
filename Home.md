@@ -8,3 +8,8 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 
 * [[The Formula Factory|The-Formula-Factory]]
 * [[Formulas|Formulas]] 
+
+### 2022-03-11
+
+* [[Formula Functions|Formula-Functions]]
+* [[Formula Predicates|Formula-Predicates]]
