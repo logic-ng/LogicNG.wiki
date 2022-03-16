@@ -1,13 +1,12 @@
 A formula predicate takes a formula as input and computes a truth value on that formula, e.g. whether a formula is in a certain normal form like NNF, CNF, or DNF or if it is satisfiable.
 
-
-If a formula predicate holds (evaluates to true) for a formula `f1` can be evaluated with the `.holds()` method on formulas like this:
+It can be evaluated whether a formula predicate holds (evaulates to true) for a formula `f1` with the `.holds()` method: 
 
 ```java
 boolean isCNF = f1.holds(CNFPredicate.get());
 ```
 
-in this case the result of the predicate is cached in the formula.  If you do not want to cache the result, you can manually deactivate caching:
+In this case the result of the predicate is cached in the formula.  If you do not want to cache the result, you can manually deactivate caching:
 
 
 ```java
@@ -20,13 +19,13 @@ Most predicates implemented in LogicNG fall into one of two categories: (1) pred
 
 The **first type** is those predicates, which check whether the formula is of a certain *syntactical form*.  There are three predicates in LogicNG for common normal forms:
 
-- negation normal form (NNF) - only conjunctions and disjunctions, and negations only occur before variables: `NNFPredicate`
-- conjunctive normal form (CNF) - a conjunction of disjunctions of literals: `CNFPredicate`
-- disjunctive normal form (DNF) - a disjunction of conjunctions of literals: `DNFPredicate`
+- negation normal form (NNF) - only conjunctions and disjunctions, and negations only occur before variables: [NNFPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/NNFPredicate.java)
+- conjunctive normal form (CNF) - a conjunction of disjunctions of literals: [CNFPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/CNFPredicate.java)
+- disjunctive normal form (DNF) - a disjunction of conjunctions of literals: [DNFPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/DNFPredicate.java)
 
 Each CNF and DNF is also in NNF.  CNF play a very important role in LogicNG, since they are used as input format for SAT solvers.
 
-Further, one can check whether the given formula is an "And-inverter graph" (AIG) with the `AIGPredicate`.
+Further, one can check whether the given formula is an "And-inverter graph" (AIG) with the [AIGPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/AIGPredicate.java).
 
 <details><summary>Excursion: And-inverter graph</summary>
 <p>
@@ -57,7 +56,7 @@ Let's have a closer look to each of these predicates:
 
 ### SAT Predicate
 
-The `SATPredicate` tests whether a formula is satisfiable. A formula is satisfiable if there exists at least one assignment such that the formula evaluates to `true` with this assignment. Such an assignment is called *satisfying assignment* or *model*. For example `A & B | C` is satisfiable for the assignment `{A, B, ~C}`. In order to check for satisfiability, the `SATPredicate` internally calls a [[SAT Solver|Solvers]].
+The [SATPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/satisfiability/SATPredicate.java) tests whether a formula is satisfiable. A formula is satisfiable if there exists at least one assignment such that the formula evaluates to `true` with this assignment. Such an assignment is called *satisfying assignment* or *model*. For example `A & B | C` is satisfiable for the assignment `{A, B, ~C}`. In order to check for satisfiability, the `SATPredicate` internally calls a [[SAT Solver|Solvers]].
 
 ```java
 Formula f1 = f.parse("A & B | C");
@@ -68,7 +67,7 @@ boolean isSatisfiable = f1.holds(new SATPredicate(f)); // true
 
 ### Contradiction Predicate
 
-In contrast to the `SATPredicate` the `ContradictionPredicate` can be used to test if a formula is *unsatisfiable*, i.e. the formula is a *contradiction*. That is, this predicate holds if and only if the `SATPredicate` does not hold and vice versa. An example for a contradiction is `A & (A => B) & (B => ~A)`.
+In contrast to the `SATPredicate` the [ContradictionPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/satisfiability/ContradictionPredicate.java) can be used to test if a formula is *unsatisfiable*, i.e. the formula is a *contradiction*. That is, this predicate holds if and only if the `SATPredicate` does not hold and vice versa. An example for a contradiction is `A & (A => B) & (B => ~A)`.
 
 ```
 Formula f1 = f.parse("A & (A => B) & (B => ~A)");
@@ -80,7 +79,7 @@ boolean isContradiction = f1.holds(new ContradictionPredicate(f)); // true
 
 ### Tautology Predicate
 
-The `TautologyPredicate` indicates whether a given formula is a tautology, that is, always holds, regardless of the assignment.  An example for an tautology is `(A & B) | (~A & B) | (A & ~B) | (~A & ~B)`.
+The [TautologyPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/satisfiability/TautologyPredicate.java) indicates whether a given formula is a tautology, that is, always holds, regardless of the assignment.  An example for an tautology is `(A & B) | (~A & B) | (A & ~B) | (~A & ~B)`.
 
 ```java
 Formula f1 = f.parse("(A & B) | (~A & B) | (A & ~B) | (~A & ~B)");
@@ -104,7 +103,7 @@ Also, testing if one formula is a logical implication of another formula can be 
 
 ### Contingency Predicate
 
-If a formula is satisfiable, but not a tautology, then the `ContingencyPredicate` holds. In other words, the formula is *satisfiable* and *falsifiable*. For example, for the formula `A & B | C` the contingency predicate holds: The formula is satisfiable (e.g. a model is `{A, B, C}`) and the formula is falsifiable (e.g. a falsifying assignment is `{~A, ~B, ~C}`).
+If a formula is satisfiable, but not a tautology, then the [ContingencyPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/satisfiability/ContingencyPredicate.java) holds. In other words, the formula is *satisfiable* and *falsifiable*. For example, for the formula `A & B | C` the contingency predicate holds: The formula is satisfiable (e.g. a model is `{A, B, C}`) and the formula is falsifiable (e.g. a falsifying assignment is `{~A, ~B, ~C}`).
 
 ```java
 Formula f1 = f.parse("A & B | C");
@@ -118,7 +117,7 @@ boolean isContingency = f1.holds(new ContingencyPredicate(f)); // true
 
 ## Fast Evaluation of Partial Assignments
 
-A special predicate is the `EvaluatesToConstantPredicate`.  It was created for a very special use case in an application developed by us.  Usually the standard [[formula evaluation|Formulas#evaluating-formulas]] is very fast - but the evaluation requires either a complete assignment of all the formula's variables or it automatically assigns all variables not in the assignment to false.
+A special predicate is the [EvaluatesToConstantPredicate](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/predicates/EvaluatesToConstantPredicate.java).  It was created for a very special use case in an application developed by us.  Usually the standard [[formula evaluation|Formulas#evaluating-formulas]] is very fast - but the evaluation requires either a complete assignment of all the formula's variables or it automatically assigns all variables not in the assignment to false.
 
 So if one wants to know, if a formula evaluates to true or false under a partial assignment, one has to use the [[formula restriction|Formulas#restricting-formulas]] and check whether the resulting formula is the constant true or false.  But if all one is interested in is whether the formula restricts to true or false (and does not care for the restricted formula otherwise) this approach is not as fast as it could be because it generates restricted formulas on its way.
 
