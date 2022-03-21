@@ -2,9 +2,12 @@
 
 * [[The Formula Factory|The-Formula-Factory]]
 * [[Formulas|Formulas]]
-* [[Formula Functions|Formula-Functions]]
-* [[Formula Predicates|Formula-Predicates]]
-
+  * [[Cardinality Constraints|Cardinality-Constraints]]
+  * [[Pseudo-Boolean Constraints|Pseudo-Boolean-Constraints]]
+* Formula Operations
+  * [[Formula Functions|Formula-Functions]]
+  * [[Formula Predicates|Formula-Predicates]]
+  * [[Formula Transformations|Formula-Transformations]]
 # FAQ
 
 * [[FAQ|FAQ]]
