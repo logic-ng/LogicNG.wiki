@@ -51,13 +51,13 @@ LogicNG implements many of these algorithms as described below.  If you want to 
 Encoders of this type encode an at-most-one constraint, so ensure that at most one variable is assigned to `true`.
 The implemented algorithms are:
 
-- `Pure`: This algorithm uses the 'naive' encoding with no introduction of new variables but quadratic size.  I.e. introducing pair-wise constraints that each variable set to true forces all other variables to false.  E.g. the constraint `A + B + C <= 1` is translated to `(A => ~B) & (A => ~C) & (B => ~A) & (B => ~C) & (C => ~A) & (C => ~B)` simplified to the CNF `(~A | ~B) & (~A | ~C) & (~B | ~C)`
-- `Ladder`: This algorithm uses the [Ladder/Regular Encoding due to Gent &amp; Nightingale](https://www.academia.edu/2674221/A_new_encoding_of_AllDifferent_into_SAT).
-- `Product`: This algorithm uses the [2-Product Method due to Chen](https://www.it.uu.se/research/group/astra/ModRef10/papers/Jingchao%20Chen.%20A%20New%20SAT%20Encoding%20of%20the%20At-Most-One%20Constraint%20-%20ModRef%202010.pdf).
-- `Nested`: This algorithm uses the nested encoding.
-- `Commander`: This algorithm uses the [Commander Encoding due to Klieber &amp; Kwon](https://www.cs.cmu.edu/~wklieber/papers/2007_efficient-cnf-encoding-for-selecting-1.pdf)
-- `Binary`: This algorithm uses the [Binary Encoding due to Doggett, Frisch, Peugniez, and Nightingale](https://www.researchgate.net/publication/225190643_Solving_Non-Boolean_Satisfiability_Problems_with_Stochastic_Local_Search_A_Comparison_of_Encodings).
-- `Bimander`. Uses the [Bimander Encoding due to Hölldobler and Nguyen](https://iccl.inf.tu-dresden.de/w/images/d/d7/Hn-tr-2013.pdf). When choosing this algorithm, one can also describe the group size: Half, square-root, fixed.
+- [Pure](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMOPure.java): This algorithm uses the 'naive' encoding with no introduction of new variables but quadratic size.  I.e. introducing pair-wise constraints that each variable set to true forces all other variables to false.  E.g. the constraint `A + B + C <= 1` is translated to `(A => ~B) & (A => ~C) & (B => ~A) & (B => ~C) & (C => ~A) & (C => ~B)` simplified to the CNF `(~A | ~B) & (~A | ~C) & (~B | ~C)`
+- [Ladder](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMOLadder.java): This algorithm uses the [Ladder/Regular Encoding due to Gent &amp; Nightingale](https://www.academia.edu/2674221/A_new_encoding_of_AllDifferent_into_SAT).
+- [Product](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMOProduct.java): This algorithm uses the [2-Product Method due to Chen](https://www.it.uu.se/research/group/astra/ModRef10/papers/Jingchao%20Chen.%20A%20New%20SAT%20Encoding%20of%20the%20At-Most-One%20Constraint%20-%20ModRef%202010.pdf).
+- [Nested](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMONested.java): This algorithm uses the nested encoding.
+- [Commander](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMOCommander.java): This algorithm uses the [Commander Encoding due to Klieber &amp; Kwon](https://www.cs.cmu.edu/~wklieber/papers/2007_efficient-cnf-encoding-for-selecting-1.pdf)
+- [Binary](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMOBinary.java): This algorithm uses the [Binary Encoding due to Doggett, Frisch, Peugniez, and Nightingale](https://www.researchgate.net/publication/225190643_Solving_Non-Boolean_Satisfiability_Problems_with_Stochastic_Local_Search_A_Comparison_of_Encodings).
+- [Bimander](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMOBimander.java). Uses the [Bimander Encoding due to Hölldobler and Nguyen](https://iccl.inf.tu-dresden.de/w/images/d/d7/Hn-tr-2013.pdf). When choosing this algorithm, one can also describe the group size: Half, square-root, fixed.
 
 The question which encoding should be used for a specific case heavily depends on the specific use case at hand.  It depends on the number of variables in the constraint, the application of the constraint (should it be used on a SAT solver later, in a BDD or a DNNF?), and other considerations like number of newly introduced variables or number of clauses and clause size.  The default at-most-one encoder in LogicNG uses the pure encoding without introduction of new variables for up to 10 variables, otherwise it uses the product encoding.
 
@@ -66,9 +66,9 @@ The question which encoding should be used for a specific case heavily depends o
 
 Encoders of this type encode the generalized version of the AMO constraint: at-most and at-least k constraints.  So at most or at least 'rhs' variables can or must be assigned to `true`. The implemented algorithms are:
 
-- `Cardinality Network`: This algorithm uses the [Cardinality Network Encoding due to Asín, Nieuwenhuis, Oliveras, and Rodríguez-Carbonell](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.406.7371&rep=rep1&type=pdf)
-- `Totalizer`: This algorithm uses the [Totalizer Encoding due to Bailleux and Boufkhad](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.458.7676&rep=rep1&type=pdf)
-- `Modulo Totalizer`: This algorithm uses the [Module Totalizer due to Ogawa, Liu, Hasegawa, Koshimura &amp; Fujita](https://ieeexplore.ieee.org/document/6735224)
+- [Cardinality Network for at most k](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMKCardinalityNetwork.java), [Cardinality Network for at least k](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCALKCardinalityNetwork.java): This algorithm uses the [Cardinality Network Encoding due to Asín, Nieuwenhuis, Oliveras, and Rodríguez-Carbonell](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.406.7371&rep=rep1&type=pdf)
+- [Totalizer for at most k](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMKTotalizer.java), [Totalizer for at least k](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCALKTotalizer.java): This algorithm uses the [Totalizer Encoding due to Bailleux and Boufkhad](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.458.7676&rep=rep1&type=pdf)
+- [Modulo Totalizer for at most k](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCAMKModularTotalizer.java), [Modulo Totalizer for at least k](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCALKModularTotalizer.java): This algorithm uses the [Module Totalizer due to Ogawa, Liu, Hasegawa, Koshimura &amp; Fujita](https://ieeexplore.ieee.org/document/6735224)
 
 Currently, the modular totalizer is the default encoder for at-most-k and at-least-k constraints.
 
@@ -103,8 +103,8 @@ Note that the real formulas' auxiliary variables are named `@RESERVED_CC_1` and 
 
 Encoders of this type encode the generalized version of the EXO constraint: exactly-k constraints.  So exactly 'rhs' variables must be assigned to `true`. The implemented algorithms are:
 
-- `Totalizer`: Uses the [Totalizer Encoding due to Bailleux and Boufkhad](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.458.7676&rep=rep1&type=pdf) for translating the cardinality constraint into CNF
-- `Cardinality Network`:  Uses the cardinality network encoding due to [Cardinality Network Encoding due to Asín, Nieuwenhuis, Oliveras, and Rodríguez-Carbonell](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.406.7371&rep=rep1&type=pdf)
+- [Totalizer](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCEXKTotalizer.java): Uses the [Totalizer Encoding due to Bailleux and Boufkhad](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.458.7676&rep=rep1&type=pdf) for translating the cardinality constraint into CNF
+- [Cardinality Network](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/cardinalityconstraints/CCEXKCardinalityNetwork.java):  Uses the cardinality network encoding due to [Cardinality Network Encoding due to Asín, Nieuwenhuis, Oliveras, and Rodríguez-Carbonell](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.406.7371&rep=rep1&type=pdf)
 
 Currently, the totalizer encoding is used as default encoder for exactly-k constraints.
 
@@ -130,7 +130,7 @@ CardinalityConstraint f1 = (CardinalityConstraint) f.amo(Arrays.asList(a, b, c))
 List<Formula> encoding = new CCEncoder(f, config).encode(f1);
 ```
 
-The result it then the list of clauses (again with replaces auxilliary variables for readability):
+The result it then the list of clauses (again with replaces auxiliary variables for readability):
 
 ```
 [(~A | x1), (~B | x2), (~x1 | x2), (~B | ~x1), (~C | ~x1)]
@@ -152,7 +152,7 @@ The result is the CNF equivalent to the clauses list above:
 (~A | x1) & (~B | x2) & (~x1 | x2) & (~B | ~x1) & (~C | ~x1)
 ```
 
-Note that it is not necessary that all cardinality constraints are encoded the same way.  It is totally fine to encode different cardinality constraint on the same formula factory with different algorithms
+Note that it is not necessary that all cardinality constraints are encoded the same way.  It is totally fine to encode different cardinality constraint on the same formula factory with different algorithms.
 
 
 ## Incremental Cardinality Constraints
