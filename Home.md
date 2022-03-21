@@ -13,3 +13,7 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 
 * [[Formula Functions|Formula-Functions]]
 * [[Formula Predicates|Formula-Predicates]]
+
+### 2022-03-21
+
+* [[Cardinality Constraints|Cardinality-Constraints]]
