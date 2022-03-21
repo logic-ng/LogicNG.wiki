@@ -17,3 +17,4 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 ### 2022-03-21
 
 * [[Cardinality Constraints|Cardinality-Constraints]]
+* [[Pseudo-Boolean Constraints|Pseudo-Boolean-Constraints
