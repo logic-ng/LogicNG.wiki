@@ -8,6 +8,10 @@
   * [[Formula Functions|Formula-Functions]]
   * [[Formula Predicates|Formula-Predicates]]
   * [[Formula Transformations|Formula-Transformations]]
+    * [[Normal Form Transformations|Normal-Form-Transformations]]
+    * [[Simplifier Transformations|Simplifier-Transformations]]
+    * [[Other Transformations|Other-Transformations]]
+
 # FAQ
 
 * [[FAQ|FAQ]]
