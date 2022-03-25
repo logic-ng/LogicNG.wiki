@@ -18,3 +18,8 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 
 * [[Cardinality Constraints|Cardinality-Constraints]]
 * [[Pseudo-Boolean Constraints|Pseudo-Boolean-Constraints]]
+
+### 2022-03-25
+
+* [[Formula Transformations|Formula-Transformations]]
+* [[Normal Form Transformations|Normal-Form-Transformations]]
