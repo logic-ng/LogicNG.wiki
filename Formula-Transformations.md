@@ -1,4 +1,4 @@
-A formula transformation takes a formula as input and returns another formula. A formula transformation is a special case of a [[Formula Function|Formula-Function]] but always returns a formula. We distinguish the following kinds of formula transformations:
+A formula transformation takes a formula as input and returns another formula. A formula transformation is a special case of a [[Formula Function|Formula-Functions]] but always returns a formula. We distinguish the following kinds of formula transformations:
 
 - [[Normal Form Transformations|Normal-Form-Transformations]], e.g. conjunctive normal form (CNF) or disjunction normal form (DNF)
 - [[Simplifier Transformations|Simplifier-Transformations]], which try to minimize or simplify the formula
