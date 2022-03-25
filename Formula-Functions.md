@@ -68,7 +68,7 @@ Using `f1.numberOfAtoms()` we find that the number of atoms is 7, as the atoms a
 - `B` (3x)
 - `C`
 
-Using `f1.numberOfNodes()` we find that the number of nodes is 12. A detailed example can be found in the [relevant section](02%20Formulas.md#The Number of Nodes and Internal Nodes) in the chapter on formulas.
+Using `f1.numberOfNodes()` we find that the number of nodes is 12. A detailed example can be found in the [[relevant section|Formulas#The Number-of-Nodes-and-Internal-Nodes]] in the chapter on formulas.
 
 
 ## Compute the Depth of a Formula's AST
