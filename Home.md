@@ -23,3 +23,9 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 
 * [[Formula Transformations|Formula-Transformations]]
 * [[Normal Form Transformations|Normal-Form-Transformations]]
+
+### 2022-05-04
+
+* [[Backbones|Backbones]]
+* [[Model Counting and Enumeration|Model-Counting-And-Enumeration]]
+* [[Propositions|Propositions]]
