@@ -11,6 +11,9 @@
     * [[Normal Form Transformations|Normal-Form-Transformations]]
     * [[Simplifier Transformations|Simplifier-Transformations]]
     * [[Other Transformations|Other-Transformations]]
+* [[Backbones|Backbones]]
+* [[Model Counting and Enumeration|Model-Counting-And-Enumeration]]
+* [[Propositions|Propositions]]
 
 # FAQ
 
