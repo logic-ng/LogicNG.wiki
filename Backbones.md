@@ -38,13 +38,11 @@ Thus, only the backbone information about those variables is returned:
 
 The backbone can be restricted to one part (positive or negative) by the `BackboneType`. The computed backbone from `backboneOnlyPos` is therefore simply `A`.
 
-
-### Computing the backbone with a handler
+## Computing the backbone with a handler
 
 The `backbone()` method on the solver internally calls the [BackboneFunction](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/solvers/functions/BackboneFunction.java). You can use this function directly in order to specify a handler for the computation.
 
 Consider the following example for when a handler aborts the computation:
-
 
 ```java
 SATSolver solver = MiniSat.miniSat(this.f);
@@ -57,8 +55,7 @@ Backbone backbone = solver.execute(BackboneFunction.builder().handler(handler).v
 The [BoundedSatHandler](https://github.com/logic-ng/LogicNG/blob/master/src/test/java/org/logicng/handlers/BoundedSatHandler.java) aborts the computation in case the number of starts needed exceeds `3`.
 Since the handler aborts the computation, the computed backbone is *null*. For more information about handlers, see [[Handlers|Handlers]].
 
-
-##### Empty backbones
+### Empty backbones
 
 If the formulas for which you're trying to compute the backbone are unsatisfiable or do not contain variables, then an empty backbone is returned.
 
