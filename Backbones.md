@@ -1,5 +1,3 @@
-## Backbones
-
 The *backbone* of a formula is the set of variables which must *always* be assigned to a specific truth value (`true` or `false`) in order to make the formula satisfiable. The variables which have to be assigned to `true` can be thought of as *forced* variables, and those variables which have to be assigned to `false` can be thought of as *forbidden* variables.
 
 One can also think of the backbone of a formula as the set of literals (positive and negative variables) which are present in their respective polarity in *every* satisfying assignment (model) of the formula.
