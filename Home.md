@@ -30,7 +30,7 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 * [[Model Counting and Enumeration|Model-Counting-And-Enumeration]]
 * [[Propositions|Propositions]]
 
-### 2022-5-28
+### 2022-05-28
 
 * [[Knowledge Compilation|Knowledge-Compilation]]
 * [[BDD|BDD]]
