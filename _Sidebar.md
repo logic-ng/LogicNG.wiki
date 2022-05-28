@@ -13,6 +13,9 @@
     * [[Other Transformations|Other-Transformations]]
 * [[Backbones|Backbones]]
 * [[Model Counting and Enumeration|Model-Counting-And-Enumeration]]
+* [[Knowledge Compilation|Knowledge-Compilation]]
+  * [[BDD|BDD]]
+  * [[DNNF|DNNF]]
 * [[Propositions|Propositions]]
 
 # FAQ
