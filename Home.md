@@ -29,3 +29,9 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 * [[Backbones|Backbones]]
 * [[Model Counting and Enumeration|Model-Counting-And-Enumeration]]
 * [[Propositions|Propositions]]
+
+### 2022-5-28
+
+* [[Knowledge Compilation|Knowledge-Compilation]]
+* [[BDD|BDD]]
+* [[DNNF|DNNF]]
