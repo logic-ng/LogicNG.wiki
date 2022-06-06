@@ -35,3 +35,8 @@ Also: feedback is very welcome! If you have specific questions or suggestions fo
 * [[Knowledge Compilation|Knowledge-Compilation]]
 * [[BDD|BDD]]
 * [[DNNF|DNNF]]
+
+### 2022-06-06
+
+* [[Simplifier Transformations|Simplifier-Transformations]]
+* [[Other Transformations|Other-Transformations]]
