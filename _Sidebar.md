@@ -1,7 +1,7 @@
 # Tutorial (Bikeshop)
 
 * Chapter 1: [[Problem Modelling|Chapter-1:-Introduction-And-Problem-Modelling]]
-* Chapter 2: [[Formulas|Tutorial-Chapter-2:-Formulas]]
+* Chapter 2: [[Formulas|Chapter-2:-Formulas]]
 * Chapter 3: [[Formula Functions|Chapter-3:-Formula-Functions]]
 * Chapter 4: [[Propositions|Chapter-4:-Propositions]]
 * Chapter 5: [[SAT Solving|Chapter-5:-SAT-Solving]]
