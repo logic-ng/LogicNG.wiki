@@ -5,11 +5,11 @@ Along this, we proceed from modelling a real-world problem into a configuration 
 In the tutorial, you will see applications for the following content:
 
 - Formulate a real-world problem into LogicNG-syntax in this chapter
-- Different operations that you can perform on formulas, such as substituting the formulas or restricting the ruleset in [[chapter 2|Tutorial-Chapter-2-Formulas]]
-- An example for formula functions for analyzing the rule set in [[chapter 3|Tutorial-Chapter-3-Formula-Functions]]
-- Propositions, what they are and how to use them in [[chapter 4|Tutorial-Chapter-4-Propositions]]
-- SAT Solving, including backbones, explanations and model enumeration and counting in [[chapter 5|Tutorial-Chapter-5-SAT-Solving]]
-- MaxSAT Solving in [[chapter 6|Tutorial-Chapter-6-MaxSAT-Solving]]
+- Different operations that you can perform on formulas, such as substituting the formulas or restricting the ruleset in [[chapter 2|Chapter-2:-Formulas]]
+- An example for formula functions for analyzing the rule set in [[chapter 3|Chapter-3:-Formula-Functions]]
+- Propositions, what they are and how to use them in [[chapter 4|Chapter-4:-Propositions]]
+- SAT Solving, including backbones, explanations and model enumeration and counting in [[chapter 5|Chapter-5:-SAT-Solving]]
+- MaxSAT Solving in [[chapter 6|Chapter-6:-MaxSAT-Solving]]
 
 The code for this can be found under `doc/tutorial/BicycleShopTutorial.java`. Have fun!
 
