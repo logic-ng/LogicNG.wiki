@@ -11,7 +11,7 @@ In the tutorial, you will see applications for the following content:
 - SAT Solving, including backbones, explanations and model enumeration and counting in [[chapter 5|Chapter-5:-SAT-Solving]]
 - MaxSAT Solving in [[chapter 6|Chapter-6:-MaxSAT-Solving]]
 
-The code for this can be found under `doc/tutorial/BicycleShopTutorial.java`. Have fun!
+The code for this can be found under [doc/tutorial/BicycleShopTutorial.java](https://github.com/logic-ng/LogicNG/blob/master/doc/tutorial/BicycleShopTutorial.java). Have fun!
 
 
 ## Configuring a Bike
