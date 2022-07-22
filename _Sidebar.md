@@ -1,6 +1,6 @@
 # Tutorial (Bikeshop)
 
-* Chapter 1: [[Introduction|Tutorial-Chapter-1:-Introduction-&-Problem-Modelling]]
+* Chapter 1: [[Introduction & Problem Modelling|Tutorial-Introduction-And-Problem-Modelling]]
 * Chapter 2: [[Formulas|Tutorial-Chapter-2-Formulas]]
 * Chapter 3: [[Formula Functions|Tutorial-Chapter-3-Formula-Functions]]
 * Chapter 4: [[Propositions|Tutorial-Chapter-4-Propositions]]
