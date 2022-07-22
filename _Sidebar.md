@@ -1,4 +1,4 @@
-# Tutorial (Let's build a bike)
+# Tutorial (Bikeshop)
 
 * Chapter 1: [[Introduction|Tutorial-Chapter-1-Introduction]]
 * Chapter 2: [[Formulas|Tutorial-Chapter-2-Formulas]]
