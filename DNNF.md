@@ -15,8 +15,8 @@ f1 = (A & B) | (A & ((~B | E) & F))
 The formula is in DNNF, as can be seen by checking the conjunctions:
 
 1) `(A & B)` with `{A} ∩ {B} = ∅`,
-2) `(¬B | E) & F)` with `{B, E} ∩ {F} = ∅`
-3) `A & ((¬B | E) & F)` with `{A} ∩ {B, E, F} = ∅`.
+2) `(~B | E) & F)` with `{B, E} ∩ {F} = ∅`
+3) `A & ((~B | E) & F)` with `{A} ∩ {B, E, F} = ∅`.
 
 Each propositional formula can be transformed into a semantically equivalent DNNF. This is not obvious, but consider the [[canonical DNF|Formula-transformations#Canonical-DNF-enumeration]] of a formula where all unsatisfiable minterms are deleted. Such a formula is obviously a DNNF: the decompositional property has to hold for each minterm. Since all minterms are satisfiable, they cannot contain conflicting literals, and therefore do not share any variables. Since each formula can be transformed into such a canonical DNF by enumerating all models and listing them as minterms, each formula can be transformed into a DNNF.
 
