@@ -39,7 +39,7 @@ Firstly, consider the `ExistentialQuantifierElimination` with the formula `∃C:
 The transformation propagates the statement "there exists the variable `C`" through the formula, which yields `A & B | A & B & D` and can be simplified to `A & B`, meaning `A & B` is a necessary and sufficient condition in order that there exists an assignment for `C` in order to evaluate the whole formula to true.
 
 Secondly, consider the `UniversalQuantifierElimination` with the formula `∀C: A & B & (C | D)`.
-Let `f3 = A & B & (C | D)`. Then the statement is: "`f3` holds for all `C`", regardless whether `C` is assigned to `true` or `false`. Simplified by the `UniversalQuantifierElimination`, this yields`A & B & D`, meaning `A & B ^ D` is a necessary and sufficient condition in order that for all assignments of `C` the formula can evaluate to true.  The `UniversalQuantifierElimination` can also evaluate to `false`: For example, `∀C, D: A & B & (C | D)`, that is "`f3` holds for all `C` and all `D`", is unsatisfiable.
+Let `f3 = A & B & (C | D)`. Then the statement is: "`f3` holds for all `C`", regardless whether `C` is assigned to `true` or `false`. Simplified by the `UniversalQuantifierElimination`, this yields`A & B & D`, meaning `A & B & D` is a necessary and sufficient condition in order that for all assignments of `C` the formula can evaluate to true.  The `UniversalQuantifierElimination` can also evaluate to `false`: For example, `∀C, D: A & B & (C | D)`, that is "`f3` holds for all `C` and all `D`", is unsatisfiable.
 
 Both quantifier elimination transformations cannot be cached since they are dependent on the set of literals to eliminate.
 
