@@ -1,0 +1,4 @@
+root = true
+
+[{*.markdown,*.md}]
+trim_trailing_whitespace = true
