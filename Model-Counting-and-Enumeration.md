@@ -75,7 +75,7 @@ Model counting is #P-complete, which in practice is much harder than NP. It is t
 
 If you already have an algorithm for model enumeration (as you have seen above), you can trivially count the number of models: `solver.enumerateAllModels().size()`.
 
-However, this approach isn't feasible for large model counts, since every model explicitly has to be enumerated. Instead of this trivial approach, [[knowledge compilers|Knowledge-Compilation]] can be used to compute the model count more effectively.  Both, [BDDs|BDD], and [DNNFs|DNNF] are suitable for this task. The [ModelCounter](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/modelcounting/ModelCounter.java) in LogicNG is based on the [[d-DNNF|d-DNNF]] of a formula.
+However, this approach isn't feasible for large model counts, since every model explicitly has to be enumerated. Instead of this trivial approach, [[knowledge compilers|Knowledge-Compilation]] can be used to compute the model count more effectively.  Both, [BDDs|BDD], and [DNNFs|DNNF] are suitable for this task. The [ModelCounter](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/modelcounting/ModelCounter.java) in LogicNG is based on the [[d-DNNF|DNNF]] of a formula.
 
 An example is:
 ```java
@@ -107,6 +107,6 @@ Further note that it does not make sense to (1) compute a model, (2) perform (pr
 If the solver is `UNSAT`, then there are two things you can do to understand why:
 
 1. Check the [[MUS|MUS]] of the SAT solver
-2. Check the [[resolution proof|Resolution-Proof]] of the SAT solver using `unsatCore()`. Careful: this method only works if you have configured your SAT solver with `proofGeneration = true`
+2. Check the [[resolution proof|Unsat-Cores]] of the SAT solver using `unsatCore()`. Careful: this method only works if you have configured your SAT solver with `proofGeneration = true`
 
 More about this in the chapter on [[explanations|Explanations]].
