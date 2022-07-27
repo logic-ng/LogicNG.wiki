@@ -32,7 +32,7 @@
 * [[Explanations|Explanations]]
   * [[Unsat Cores|Unsat-Cores]]
   * [[MUS|MUS]]
-  * [[Shortest MUS|SMUS]]
+  * [[Smallest MUS|SMUS]]
 * [[Handlers|Handlers]]
 * [[Graphs|Graphs]]
 * [[IO|IO]]
