@@ -95,7 +95,7 @@ The result is `(~B | A) & (~C | A)`. Note that with this handler, the "variation
 
 ### BDD CNF Transformation
 
-The [BDDCNFTransformation](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/transformations/cnf/BDDCNFTransformation.java) transforms a formula to a CNF by converting it to a Binary Decision Diagram (BDD) first.  The conversion of a BDD to a CNF is fast.  However, the generated BDD may have an exponential size compared to the input formula.  We recommend using this transformation if you're interested in a CNF without auxiliary variables and your formula is too big for the `CNFFactorization`.  For more information on BDDs check out the chapter on [[knowledge compilation|Knowledge-compilation]] and the chapter on [[BDDs|BDDs]].
+The [BDDCNFTransformation](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/transformations/cnf/BDDCNFTransformation.java) transforms a formula to a CNF by converting it to a Binary Decision Diagram (BDD) first.  The conversion of a BDD to a CNF is fast.  However, the generated BDD may have an exponential size compared to the input formula.  We recommend using this transformation if you're interested in a CNF without auxiliary variables and your formula is too big for the `CNFFactorization`.  For more information on BDDs check out the chapter on [[knowledge compilation|Knowledge-compilation]] and the chapter on [[BDDs|BDD]].
 
 The transformation has three constructors:
 
@@ -192,7 +192,7 @@ The resulting CNF is
 pgCNF = x2 & (~x2 | A | ~x1) & (~B | x1) & (~C | x1)
 ```
 
-Clearly, the CNF resulting from applying the Plaisted-Greenbaum transformation is smaller than the formula resulting from the Tseitin transformation. However, in contrast to the Tseitin transformation, the PG transformation *does not preserve the number of satisfying assignments* of the original formula (c.f. [[Model Counting|Model-Counting]]).  That is: When applying the Tseitin transformation, the model count of the original formula is preserved, but when applying PG transformation, it is not.  Therefore, when one wants to count models with methods which require a formula in CNF as the input, one should not use PG to transform the formula.
+Clearly, the CNF resulting from applying the Plaisted-Greenbaum transformation is smaller than the formula resulting from the Tseitin transformation. However, in contrast to the Tseitin transformation, the PG transformation *does not preserve the number of satisfying assignments* of the original formula (c.f. [[Model Counting|Model-Counting-and-Enumeration]]).  That is: When applying the Tseitin transformation, the model count of the original formula is preserved, but when applying PG transformation, it is not.  Therefore, when one wants to count models with methods which require a formula in CNF as the input, one should not use PG to transform the formula.
 
 
 ## DNF transformations
@@ -227,7 +227,7 @@ For example, for `f2`, the canonical DNF is
 ~A & B & C | A & B & C | A & ~B & C
 ```
 
-It is also possible to create a DNF via BDDs, see the [[BDD|07 BDD]] chapter.
+It is also possible to create a DNF via BDDs, see the [[BDD|BDD]] chapter.
 
 Note that all DNF transformations can lead to an exponential increase in the size of the formula.
 
