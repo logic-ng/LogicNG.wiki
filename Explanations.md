@@ -2,7 +2,7 @@ Sometimes you might want to understand why a [[SAT problem|SAT-Solving]] is unsa
 
 Finding this contradiction is the goal of the explanation algorithms in LogicNG.  The approach of all of them is to find a subset of formulas which are involved in this conflict.  In LogicNG, three types of those subsets are implemented:
 
-1. Unsatisfiable core [[UnsatCore|UnsatCore]]
+1. Unsatisfiable core [[UnsatCore|Unsat-Cores]]
 2. Minimal unsatisfiable subset (MUS) [[MUS|MUS]]
 3. Smallest minimal unsatisfiable subset (SMUS) [[SMUS|SMUS]]
 
