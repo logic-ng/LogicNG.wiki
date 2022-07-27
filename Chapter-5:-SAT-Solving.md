@@ -91,7 +91,7 @@ However, this time, the result is `FALSE`, meaning the requested configuration i
 
 ### Computing the Reason for a Conflict
 
-But why is it not satisfiable? Beatrice wants to find the set of propositions which explain the conflict of the order.  This set of propositions is the [[Unsat Core|Unsat-Core]] of the formula in conjunction with Clemens' order, i.e. a set of rules which formulate a contradiction together.
+But why is it not satisfiable? Beatrice wants to find the set of propositions which explain the conflict of the order.  This set of propositions is the [[Unsat Core|Unsat-Cores]] of the formula in conjunction with Clemens' order, i.e. a set of rules which formulate a contradiction together.
 
 To compute the `UnsatCore`, she cannot use *assumption solving*.  Beatrice needs to put the `wishedFeatures` on the solver.  Further, the solver needs to have the flag `proofGeneration` in its configuration set to `true`.
 
