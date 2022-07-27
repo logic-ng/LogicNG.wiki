@@ -129,7 +129,7 @@ Note that the transformation throws an exception if the formula contains any pse
 The [AdvancedSimplifier](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/transformations/simplification/AdvancedSimplifier.java) is the most advanced simplifier of LogicNG which performs a very performant variant of Quine-McCluskey and many of the above simplifications.  In industrial applications it outperformed all existing simplification algorithms by far.  It performs the following steps:
 
 1. Computation of all [[prime implicants|Formula-functions]]
-2. Finding the minimal coverage over the found prime implicants (by finding one smallest [[MUS|MUS]])
+2. Finding the minimal coverage over the found prime implicants (by finding one [[shortest MUS|SMUS]])
 3. Building a DNF from the minimal prime implicant coverage
 4. Factoring out common factors of the DNF using the `FactorOutSimplifier`
 5. Minimizing negations of the factored-out DNF using the `NegationSimplifier`
