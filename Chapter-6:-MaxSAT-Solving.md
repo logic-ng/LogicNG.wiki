@@ -5,7 +5,7 @@ There are also two very interesting extensions to MaxSAT solvers which give them
 1. One can differentiate between so-called "hard" and "soft" formulas. Hard formulas are required to be satisfied while soft clauses are not.  The MaxSAT solver then only optimizes over the soft formulas while always satisfying the hard formulas.
 2. Soft formulas can also hava a *weight*.  Then the solver optimizes not the *number* of formulas, but their respective weight.
 
-Formulas with both soft and hard formulas are called *partial* problems, and problems where the soft formulas carry weights are called *weighted* problems.  LogicNG has solvers which can solve partial weighted MaxSAT problems.  For a detailed introduction to MaxSAT-Solving in LogicNG, check out the [[relevant chapter|MaxSAT-problem]].
+Formulas with both soft and hard formulas are called *partial* problems, and problems where the soft formulas carry weights are called *weighted* problems.  LogicNG has solvers which can solve partial weighted MaxSAT problems.  For a detailed introduction to MaxSAT-Solving in LogicNG, check out the [[relevant chapter|MaxSAT-Solving]].
 
 In this chapter we will demonstrate two use cases of MaxSAT-Solving:
 
