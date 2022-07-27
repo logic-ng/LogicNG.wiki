@@ -42,7 +42,7 @@ Note that the negation of a literal is different to the `minus` in front of a co
 
 ## Encoding Pseudo-Boolean Constraints
 
-Some applications, such as [[SAT solvers|SAT-Solvers]], cannot deal with pseudo-Boolean constraints in their "natural form" since a pseudo-Boolean constraint is not a purely Boolean construct.  Thus, the constraints have to be *encoded* to CNF before added to the solver. An encoded pseudo-Boolean constraint does not contain any signs like `<=`, `>=`, `<`, `>` and `=` or any coefficients anymore but is a proper Boolean formula in CNF.  There exist many algorithms for encoding pseudo-Boolean constraints, depending on their type.
+Some applications, such as [[SAT solvers|SAT-Solving]], cannot deal with pseudo-Boolean constraints in their "natural form" since a pseudo-Boolean constraint is not a purely Boolean construct.  Thus, the constraints have to be *encoded* to CNF before added to the solver. An encoded pseudo-Boolean constraint does not contain any signs like `<=`, `>=`, `<`, `>` and `=` or any coefficients anymore but is a proper Boolean formula in CNF.  There exist many algorithms for encoding pseudo-Boolean constraints, depending on their type.
 
 LogicNG implements some of these algorithms as described below.  If you want to change the encoding of a pseudo-Boolean constraint using any of these algorithms, you can do this via the pseudo-Boolean constraint configuration [PBConfig](https://github.com/logic-ng/LogicNG/blob/master/src/main/java/org/logicng/pseudobooleans/PBConfig.java), see below.  If you don't specify an encoding, then the default encoder is used.  The default encoder for a certain pseudo-Boolean constraint was chosen based on theoretical and practical observations.
 
