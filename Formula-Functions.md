@@ -136,7 +136,7 @@ Another way to think about prime implicants is that a prime implicant is an impl
 A *minimum-size prime implicant* is a prime implicant with minimum size, in terms of the number of literals, among all prime implicants of a formula.  The `MinimumPrimeImplicantFunction` computes a prime implicant with minimum size.  A minimum-size prime implicant in our example is `D`.  Beware, in general there are more than one minimum-size prime implicants.  In this case, the formula returns the one found first.
 
 Prime implicants of a formula play a key role in the 
-[[Quine-McCluskey algorithm|05%20Formula%20transformations.md#Quine–McCluskey transformation]], which is implemented in two different ways in LogicNG.
+[[Quine-McCluskey algorithm|Simplifier-Transformations#quinemccluskey-algorithm]], which is implemented in two different ways in LogicNG.
 
 An example for applying the function is:
 
