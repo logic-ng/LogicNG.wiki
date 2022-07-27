@@ -2,7 +2,7 @@ The *backbone* of a formula is the set of variables which must *always* be assig
 
 One can also think of the backbone of a formula as the set of literals (positive and negative variables) which are present in their respective polarity in *every* satisfying assignment (model) of the formula.
 
-The backbone of the formulas loaded on a [[SAT Solver|SAT-Solvers]] can be computed with the `SATSolver` method `backbone()`. The method takes two parameters:
+The backbone of the formulas loaded on a [[SAT Solver|SAT-Solving]] can be computed with the `SATSolver` method `backbone()`. The method takes two parameters:
 
 1. The mandatory parameter `relevantVariables` indicates over which variables the backbone shall be computed.
 
