@@ -4,7 +4,7 @@ If you are new to LogicNG, we recommend to start with our [tutorial](https://git
 
 # LogicNG Documentation
 
-If you are already with the basics of LogicNG, you can read about specific topics in our extensive documentation with the followign subjects.  See the sidebar for all topics of the documentation.  The documentation always to the latest release of LogicNG.
+If you are already with the basics of LogicNG, you can read about specific topics in our extensive documentation with the following subjects.  See the sidebar for all topics of the documentation.  The documentation always to the latest release of LogicNG.
 
 * [[The Formula Factory|The-Formula-Factory]]
 * [[Formulas|Formulas]]
@@ -22,4 +22,4 @@ If you are already with the basics of LogicNG, you can read about specific topic
 
 # FAQ
 
-We currate a small list of [[FAQ|FAQ]].  If you have any further questions, feel free to create an issue.
+We curate a small list of [[FAQ|FAQ]].  If you have any further questions, feel free to create an issue.
