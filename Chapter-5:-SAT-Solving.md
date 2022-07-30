@@ -2,8 +2,8 @@ A large part of LogicNG is [[SAT Solving|SAT-Solving]]. In their most basic vari
 
 In this chapter we present five use cases for a SAT solver:
 
-1. Beatrice checks for the costumer Sarah whether her desired configuration is satisfiable. Since it is satisfiable, she also _completes_ her order. 
-2. Beatrice checks for the costumer Clemens whether his desired configuration is buildable. Since it is not buildable, she computes the reason for it.
+1. Beatrice checks for the customer Sarah whether her desired configuration is satisfiable. Since it is satisfiable, she also _completes_ her order. 
+2. Beatrice checks for the customer Clemens whether his desired configuration is buildable. Since it is not buildable, she computes the reason for it.
 3. Beatrice wonders what configuration options there are, if she decides on a certain wheel size.
 4. Beatrice checks how many bike configurations she can sell overall, and how many configurations exist for a common combinations of features.
 5. Beatrice checks what the bike configuration with the minimum and maximum number of variables is.
@@ -19,7 +19,7 @@ Along this chapter, we will cover the following related topics:
 
 ## Solving with Assumptions
 
-The first costumer, a young woman called Sarah, enters the shop.  After studying the feature table shortly, she claims that she knows exactly what she wants out of a bike.  Sarah wants the carbon frame `f1` in red `c2`, the drop bar `h2`, 26-inch front wheel `wf26` and the cute ladybug bike bell `b3`.
+The first customer, a young woman called Sarah, enters the shop.  After studying the feature table shortly, she claims that she knows exactly what she wants out of a bike.  Sarah wants the carbon frame `f1` in red `c2`, the drop bar `h2`, 26-inch front wheel `wf26` and the cute ladybug bike bell `b3`.
 
 "Alright, let's see what we can do", Beatrice concedes.
 
